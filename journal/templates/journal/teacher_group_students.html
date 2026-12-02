@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Студенты группы {{ group.name }}{% endblock %}
+{% block content %}
+<h1>Группа: {{ group.name }}</h1>
+<a href="{% url 'teacher_groups' %}" class="btn btn-secondary btn-sm mb-3">Назад к группам</a>
+<table class="table table-striped bg-white">
+    <thead>
+        <tr><th>ФИО</th><th>Логин</th><th>Староста</th></tr>
+    </thead>
+    <tbody>
+        {% for student in page_obj %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.user_profile.username }}</td>
+            <td>{% if student.starosta %}Да{% else %}Нет{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

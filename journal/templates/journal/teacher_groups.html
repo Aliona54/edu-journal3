@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Мои группы{% endblock %}
+{% block content %}
+<h1>Мои группы</h1>
+<ul class="list-group mt-3">
+    {% for group in page_obj %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'teacher_group_students' group.pk %}">{{ group.name }}</a>
+            <span class="badge bg-primary rounded-pill">{{ group.student_count }} студентов</span>
+        </li>
+    {% empty %}
+        <li class="list-group-item">У вас пока нет занятий с группами.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
